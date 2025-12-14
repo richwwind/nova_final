@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông tin</title>
+    <link rel="icon" type="image/ico" href="img/logo-copy.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Quicksand', 'sans-serif'],
+                    },
+                    colors: {
+                        'theme-light': '#FEFBF6',
+                        'theme-primary': '#10B981',
+                        'theme-secondary': '#3B82F6',
+                        'theme-accent': '#F59E0B',
+                        'theme-fire': '#EF4444',
+                        'theme-earth': '#D97706',
+                        'pastel-green': '#ECFDF5',
+                        'pastel-blue': '#EFF6FF',
+                        'pastel-yellow': '#FFFBEB',
+                        'pastel-red': '#FEF2F2',
+                        'pastel-orange': '#FFF7ED',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-theme-light font-sans text-gray-800 antialiased">
+
+    <!-- Thanh Điều Hướng (Header) -->
+
+    <body class="bg-theme-light font-sans text-gray-800 antialiased">
+
+        <!-- Thanh Điều Hướng (Header) -->
+        <header id="main-header" class="fixed top-0 left-0 right-0 z-50 bg-white/50 backdrop-blur-sm">
+            <nav class="container mx-auto px-6 py-3 flex items-center justify-between">
+                <a class="font-display font-bold text-xl text-theme-primary flex items-center" href="main.html">
+                    <img src="img/logo.jpg" alt="Logo NOVA" class="h-14 w-auto mr-2"> Ngũ Hành Sơn Discovery Hub
+                </a>
+                <div class="hidden md:flex gap-3 items-center">
+                <div class="hidden md:flex gap-3 items-center">
+                    <a class="nav-link px-1 py-2" href="index.html">🏠 Trang chủ</a>
+                    <a class="nav-link px-1 py-2" href="home.html">🌐 Thông tin</a>
+                    <a class="nav-link px-1 py-2" href="tours.html">🚌 Dịch vụ & Tour</a>
+                    <a class="nav-link px-1 py-2" href="sell.html">🎁 Tư vấn quà lưu niệm</a>
+                    <a class="nav-link px-1 py-2" href="myself.html">🧩 Khám phá bản thân</a>
+                    <a class="nav-cta px-4 py-2 rounded-full" href="contact.html">📶 Liên hệ</a>
+                    <div class="notranslate">
+                        <select id="lang-select" onchange="changeLanguage(this.value)">
+                        <option value="">🌍 Select Language</option>
+                        <option value="en">English</option>
+                        <option value="vi">Vietnamese</option>
+                        <option value="ja">Japanese</option>
+                        <option value="fr">French</option>
+                        <option value="ko">Korean</option>
+                        <option value="zh-TW">Traditional Chinese</option>
+                        <option value="hi">India</option>
+                    </select>
+                    </div>
+                    <div id="google_translate_element" style="display: none;"></div>
+                </div>
+
+                <button id="mobile-toggle" class="md:hidden px-2 py-1" aria-label="Mở menu">☰</button>
+            </nav>
+            <div id="mobile-menu" class="hidden md:hidden bg-white/90 border-t">
+                <div class="flex flex-col p-4">
+                    <a class="py-2" href="main.html">🏠 Trang chủ</a>
+                    <a class="py-2" href="home.html">🌐 Thông tin</a>
+                    <a class="py-2" href="tours.html">🚌 Dịch vụ & Tour</a>
+                    <a class="py-2" href="myself.html">🧩 Khám phá bản thân</a>
+                    <a class="py-2 font-semibold" href="contact.html">📶 Liên hệ</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Nội dung chính -->
+        <main>
+            <section id="quick-intro" class="pt-28 pb-10 bg-white">
+                <div class="container mx-auto px-6">
+                    <div class="text-center max-w-3xl mx-auto mb-16">
+                        <h1 class="font-display text-4xl md:text-5xl font-bold text-gray-800 mb-6">Về chúng tôi</h1>
+                        <!-- BẮT ĐẦU WIDGET TEAM ROTATION (Chèn vào trong section #quick-intro) -->
+                        <style>
+                            /* CSS RIÊNG CHO PHẦN TEAM ROTATION */
+                            
+                            .team-scope {
+                                --card-width: 280px;
+                                --card-height: 420px;
+                                --carousel-radius: 400px;
+                                /* Độ rộng vòng xoay */
+                                perspective: 1200px;
+                                overflow: hidden;
+                                padding: 40px 0 80px 0;
+                                position: relative;
+                                font-family: 'Quicksand', sans-serif;
+                            }
+                            /* Vùng chứa 3D */
+                            
+                            .carousel-3d {
+                                position: relative;
+                                width: 100%;
+                                height: var(--card-height);
+                                transform-style: preserve-3d;
+                                transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+                                display: flex;
+                                justify-content: center;
+                                align-items: center;
+                                cursor: grab;
+                            }
+                            
+                            .carousel-3d:active {
+                                cursor: grabbing;
+                            }
+                            /* Thẻ thành viên */
+                            
+                            .member-card {
+                                position: absolute;
+                                width: var(--card-width);
+                                height: var(--card-height);
+                                background: rgba(255, 255, 255, 0.95);
+                                border-radius: 24px;
+                                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(16, 185, 129, 0.1);
+                                /* Viền mỏng màu theme */
+                                padding: 20px;
+                                text-align: center;
+                                transition: all 0.5s ease;
+                                opacity: 0.9;
+                                backface-visibility: hidden;
+                                /* Ẩn mặt sau */
+                                /* Layout bên trong card */
+                                display: flex;
+                                flex-direction: column;
+                                align-items: center;
+                                overflow: hidden;
+                            }
+                            /* Ảnh thành viên */
+                            
+                            .member-img-box {
+                                width: 140px;
+                                height: 140px;
+                                border-radius: 50%;
+                                overflow: hidden;
+                                border: 4px solid #10B981;
+                                /* Màu theme primary */
+                                margin-bottom: 15px;
+                                box-shadow: 0 8px 16px rgba(16, 185, 129, 0.2);
+                                transition: transform 0.3s;
+                            }
+                            
+                            .member-card:hover .member-img-box {
+                                transform: scale(1.05);
+                            }
+                            
+                            .member-img-box img {
+                                width: 100%;
+                                height: 100%;
+                                object-fit: cover;
+                            }
+                            /* Thông tin thành viên */
+                            
+                            .member-info h3 {
+                                font-size: 1.5rem;
+                                font-weight: 700;
+                                color: #1F2937;
+                                margin-bottom: 5px;
+                            }
+                            
+                            .member-info .role {
+                                font-size: 0.9rem;
+                                font-weight: 600;
+                                color: #10B981;
+                                text-transform: uppercase;
+                                letter-spacing: 1px;
+                                margin-bottom: 15px;
+                                display: block;
+                            }
+                            
+                            .member-info .bio {
+                                font-size: 0.95rem;
+                                color: #6B7280;
+                                line-height: 1.5;
+                                display: -webkit-box;
+                                -webkit-line-clamp: 4;
+                                /* Giới hạn số dòng */
+                                -webkit-box-orient: vertical;
+                                overflow: hidden;
+                            }
+                            /* Social Links (nếu có) */
+                            
+                            .social-links {
+                                margin-top: auto;
+                                display: flex;
+                                gap: 10px;
+                                justify-content: center;
+                                padding-top: 15px;
+                            }
+                            
+                            .social-icon {
+                                width: 35px;
+                                height: 35px;
+                                border-radius: 50%;
+                                background: #ECFDF5;
+                                color: #10B981;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                transition: all 0.3s;
+                                text-decoration: none;
+                            }
+                            
+                            .social-icon:hover {
+                                background: #10B981;
+                                color: white;
+                                transform: translateY(-3px);
+                            }
+                            /* Nút điều hướng */
+                            
+                            .nav-btn {
+                                position: absolute;
+                                top: 50%;
+                                transform: translateY(-50%);
+                                width: 50px;
+                                height: 50px;
+                                border-radius: 50%;
+                                background: white;
+                                border: none;
+                                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                                color: #10B981;
+                                font-size: 1.5rem;
+                                cursor: pointer;
+                                z-index: 100;
+                                transition: all 0.3s;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                            }
+                            
+                            .nav-btn:hover {
+                                background: #10B981;
+                                color: white;
+                                transform: translateY(-50%) scale(1.1);
+                            }
+                            
+                            .nav-btn.prev {
+                                left: 20px;
+                            }
+                            
+                            .nav-btn.next {
+                                right: 20px;
+                            }
+                            /* Hiệu ứng khi active (ở giữa) */
+                            
+                            .member-card.active {
+                                opacity: 1;
+                                box-shadow: 0 30px 60px rgba(16, 185, 129, 0.15);
+                                border: 2px solid #10B981;
+                                z-index: 10;
+                            }
+                            /* Responsive cho mobile */
+                            
+                            @media (max-width: 768px) {
+                                .team-scope {
+                                    --carousel-radius: 180px;
+                                    /* Thu nhỏ bán kính trên mobile */
+                                    --card-width: 240px;
+                                    --card-height: 380px;
+                                }
+                                .nav-btn {
+                                    width: 40px;
+                                    height: 40px;
+                                    font-size: 1.2rem;
+                                }
+                            }
+                        </style>
+
+                        <!-- HTML Structure -->
+                        <div class="container mx-auto px-4 mt-8">
+                            <div class="team-scope" id="teamScope">
+                                <!-- Các nút điều hướng -->
+                                <button class="nav-btn prev" onclick="rotateCarousel(-1)">&#10094;</button>
+                                <button class="nav-btn next" onclick="rotateCarousel(1)">&#10095;</button>
+
+                                <!-- Trục quay 3D -->
+                                <div class="carousel-3d" id="carousel3D">
+                                    <!-- Các thành viên sẽ được render bằng JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <script>
+                            // DATA THÀNH VIÊN - BẠN HÃY SỬA THÔNG TIN Ở ĐÂY
+                            const members = [{
+                                name: "Phạm Thị Thanh Ngọc",
+                                role: "Founder / Leader",
+                                img: "https://ui-avatars.com/api/?name=Nguyen+Van+A&background=10B981&color=fff&size=200",
+                                bio: "Người khởi xướng dự án NOVA với niềm đam mê cháy bỏng về du lịch và công nghệ. Luôn tìm kiếm những giải pháp sáng tạo nhất."
+                            }, {
+                                name: "Trần Nguyễn Đông Quân",
+                                role: "Content Creator",
+                                img: "https://ui-avatars.com/api/?name=Tran+Thi+B&background=3B82F6&color=fff&size=200",
+                                bio: "Cây bút chủ lực, người thổi hồn vào từng câu chuyện về Ngũ Hành Sơn. Yêu thích văn hóa và lịch sử địa phương."
+                            }, {
+                                name: "Lê Vân Phong",
+                                role: "Developer",
+                                img: "https://ui-avatars.com/api/?name=Le+Van+C&background=F59E0B&color=fff&size=200",
+                                bio: "Chịu trách nhiệm xây dựng hệ thống website. Luôn đảm bảo trải nghiệm người dùng mượt mà và hiệu ứng bắt mắt."
+                            }, {
+                                name: "Phan Ngọc Minh",
+                                role: "Designer",
+                                img: "https://ui-avatars.com/api/?name=Pham+Thi+D&background=EF4444&color=fff&size=200",
+                                bio: "Người tạo nên vẻ đẹp visual cho dự án. Có gu thẩm mỹ tinh tế và khả năng biến ý tưởng thành hình ảnh sống động."
+                            }, {
+                                name: "Hoàng Văn E",
+                                role: "Marketing",
+                                img: "https://ui-avatars.com/api/?name=Hoang+Van+E&background=8B5CF6&color=fff&size=200",
+                                bio: "Mang hình ảnh NOVA đến gần hơn với mọi người. Năng động, nhiệt huyết và luôn tràn đầy ý tưởng mới."
+                            }];
+
+                            const carousel = document.getElementById('carousel3D');
+                            const radius = 400; // Khớp với CSS --carousel-radius (có thể chỉnh sửa nếu cần)
+                            let currDeg = 0;
+
+                            // Hàm khởi tạo Cards
+                            function initCarousel() {
+                                const total = members.length;
+                                const angleStep = 360 / total;
+
+                                members.forEach((member, index) => {
+                                    const card = document.createElement('div');
+                                    card.className = 'member-card';
+
+                                    // Tính toán vị trí 3D cho từng card
+                                    const angle = index * angleStep;
+                                    // Xếp thành vòng tròn
+                                    card.style.transform = `rotateY(${angle}deg) translateZ(${radius}px)`;
+
+                                    card.innerHTML = `
+                <div class="member-img-box">
+                    <img src="${member.img}" alt="${member.name}">
+                </div>
+                <div class="member-info">
+                    <h3>${member.name}</h3>
+                    <span class="role">${member.role}</span>
+                    <p class="bio">${member.bio}</p>
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-icon">f</a>
+                    <a href="#" class="social-icon">in</a>
+                    <a href="#" class="social-icon">✉</a>
+                </div>
+            `;
+                                    carousel.appendChild(card);
+                                });
+                            }
+
+                            // Hàm xoay Carousel
+                            function rotateCarousel(direction) {
+                                const total = members.length;
+                                const angleStep = 360 / total;
+
+                                if (direction === 1) {
+                                    currDeg -= angleStep; // Next
+                                } else {
+                                    currDeg += angleStep; // Prev
+                                }
+
+                                carousel.style.transform = `translateZ(-${radius}px) rotateY(${currDeg}deg)`;
+
+                                // Cập nhật class Active (để highlight card ở giữa)
+                                updateActiveCard();
+                            }
+
+                            function updateActiveCard() {
+                                // Logic đơn giản để tìm card đang đối diện mặt người xem
+                                // (Phần này có thể tinh chỉnh thêm nếu muốn highlight chính xác)
+                            }
+
+                            // Xử lý Kéo thả chuột (Drag)
+                            let isDragging = false;
+                            let startX, currentX;
+                            let initialDeg = 0;
+
+                            const teamScope = document.getElementById('teamScope');
+
+                            teamScope.addEventListener('mousedown', (e) => {
+                                isDragging = true;
+                                startX = e.pageX;
+                                initialDeg = currDeg;
+                                carousel.style.cursor = 'grabbing';
+                                carousel.style.transition = 'none'; // Tắt transition để kéo mượt
+                            });
+
+                            window.addEventListener('mousemove', (e) => {
+                                if (!isDragging) return;
+                                e.preventDefault();
+                                const x = e.pageX;
+                                const walk = (x - startX) * 0.5; // Tốc độ kéo
+                                currDeg = initialDeg + walk;
+                                carousel.style.transform = `translateZ(-${radius}px) rotateY(${currDeg}deg)`;
+                            });
+
+                            window.addEventListener('mouseup', () => {
+                                if (!isDragging) return;
+                                isDragging = false;
+                                carousel.style.cursor = 'grab';
+                                carousel.style.transition = 'transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1)';
+
+                                // Tự động căn chỉnh vào card gần nhất (Snap effect)
+                                const total = members.length;
+                                const angleStep = 360 / total;
+                                const remainder = currDeg % angleStep;
+
+                                // Làm tròn góc để card luôn chính diện
+                                if (Math.abs(remainder) > angleStep / 2) {
+                                    currDeg = (remainder > 0) ? currDeg + (angleStep - remainder) : currDeg - (angleStep + remainder);
+                                } else {
+                                    currDeg -= remainder;
+                                }
+
+                                carousel.style.transform = `translateZ(-${radius}px) rotateY(${currDeg}deg)`;
+                            });
+
+                            // Hỗ trợ cảm ứng (Touch) cho mobile
+                            teamScope.addEventListener('touchstart', (e) => {
+                                isDragging = true;
+                                startX = e.touches[0].pageX;
+                                initialDeg = currDeg;
+                                carousel.style.transition = 'none';
+                            });
+
+                            teamScope.addEventListener('touchmove', (e) => {
+                                if (!isDragging) return;
+                                const x = e.touches[0].pageX;
+                                const walk = (x - startX) * 0.8;
+                                currDeg = initialDeg + walk;
+                                carousel.style.transform = `translateZ(-${radius}px) rotateY(${currDeg}deg)`;
+                            });
+
+                            teamScope.addEventListener('touchend', () => {
+                                isDragging = false;
+                                carousel.style.transition = 'transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1)';
+                                // Snap logic (tương tự mouseup)
+                                const total = members.length;
+                                const angleStep = 360 / total;
+                                const remainder = currDeg % angleStep;
+                                if (Math.abs(remainder) > angleStep / 2) {
+                                    currDeg = (remainder > 0) ? currDeg + (angleStep - remainder) : currDeg - (angleStep + remainder);
+                                } else {
+                                    currDeg -= remainder;
+                                }
+                                carousel.style.transform = `translateZ(-${radius}px) rotateY(${currDeg}deg)`;
+                            });
+
+                            // Chạy khởi tạo
+                            initCarousel();
+
+                            // Điều chỉnh Z-offset ban đầu
+                            carousel.style.transform = `translateZ(-${radius}px)`;
+                        </script>
+                        <!-- KẾT THÚC WIDGET -->
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- 🪷 Trang Khám phá (Explore) -->
+            <section id="explore" class="pt-28 pb-5 bg-text-gray">
+                <div class="container mx-auto px-6">
+                    <div class="text-center max-w-3xl mx-auto mb-16">
+                        <h2 class="font-display text-4xl md:text-5xl font-bold text-gray-800 mb-6">🪷 Khám phá Ngũ Hành</h2>
+                        <p class="text-xl text-gray-600 leading-relaxed">Mỗi ngọn núi mang một vẻ đẹp, một câu chuyện và một trải nghiệm riêng.</p>
+                    </div>
+
+                    <div class="space-y-12">
+                        <!-- Thủy Sơn -->
+                        <div class="grid grid-cols-1 md:grid-cols-5 gap-8 items-center bg-pastel-blue p-8 rounded-2xl shadow-lg">
+                            <img src="img/thuyson.jpg" alt="Thủy Sơn" class="w-full h-128 md:h-256 object-cover rounded-xl md:col-span-2">
+                            <div class="md:col-span-3">
+                                <h3 class="font-display text-3xl font-bold text-theme-secondary mb-3">🌊 Thủy Sơn</h3>
+                                <p class="text-gray-600 mb-4">Là một trong năm ngọn núi đẹp ở Đà Nẵng. Nơi đây chứa đựng vẻ đẹp của thiên nhiên hùng vĩ và nhiều địa điểm tham quan hấp dẫn, thú vị, mang đậm giá trị lịch sử. Đồng thời là địa điểm check in tuyệt đẹp dành cho mọi tín
+                                    đồ mê xê dịch.</p>
+                                <p class="text-gray-600 mb-4">Ngọn Thuỷ Sơn của núi Ngũ Hành Sơn là nơi hội tụ linh khí đất trời mang đến sự yên bình, tĩnh lặng và không kém phần cổ kính, bí ẩn. Nhờ vẻ đẹp thơ mộng, hữu tình, nơi đây trở thành địa điểm thu hút không chỉ đối với khách
+                                    trong nước và còn với khách quốc tế.</p>
+                                <p class="text-gray-600 mb-4">Đây còn được biết đến là ngọn núi cao nhất và lớn nhất trong 5 ngọn núi thuộc danh thắng Ngũ Hành Sơn. Ngọn núi này sở hữu diện tích khoảng 93.872m2 và có độ cao 106m so với mực nước biển.</p>
+                                <p class="text-gray-600 mb-4">Theo sử sách chép lại thì Thuỷ Sơn Ngũ Hành Sơn chính là ngọn núi được vua Minh Mạng ghé thăm nhiều lần. Đó là vào các năm 1825, 1827, 1837. Hai con đường dẫn lên núi cũng được vua Minh Mạng cho xây dựng khi đặt chân đến
+                                    thắng cảnh này.</p>
+                                <p class="text-gray-600 mb-4">Thuỷ Sơn Ngũ Hành Sơn là ngọn núi thuộc danh thắng Ngũ Hành Sơn, phường Hoà Hải, Ngũ Hành Sơn, Đà Nẵng. Nơi đây nằm cách trung tâm thành phố khoảng 11km.</p>
+                                <p class="text-gray-600 mb-4">Địa điểm này nằm trên tuyến đường đi Đà Nẵng – Hội An, phù hợp để khách tour Hội An Ngũ Hành đến tham quan, trải nghiệm.</p>
+                                <div class="flex flex-wrap gap-3">
+                                    <span class="bg-blue-200 text-blue-800 text-sm font-semibold px-4 py-1 rounded-full">Tour gợi ý: Tour Tâm Linh</span>
+                                    <span class="bg-blue-200 text-blue-800 text-sm font-semibold px-4 py-1 rounded-full">Sản phẩm: Thiệp chúc, tượng Phật nhỏ</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mộc Sơn -->
+                        <div class="grid grid-cols-1 md:grid-cols-5 gap-8 items-center bg-pastel-green p-8 rounded-2xl shadow-lg">
+                            <img src="img/mocson.jpeg" alt="Mộc Sơn" class="w-full h-full md:h-full object-cover rounded-xl md:col-span-2">
+                            <div class="md:col-span-3">
+                                <h3 class="font-display text-3xl font-bold text-theme-primary mb-3">🌿 Mộc Sơn</h3>
+                                <p class="text-gray-600 mb-4">Là ngọn núi nằm ở phía Đông gần với Thuỷ Sơn Ngũ Hành Sơn. Ngọn núi này còn được biết đến với cái tên núi Mồng Gà và là địa điểm tham quan được nhiều du khách thích đến khám phá.</p>
+                                <p class="text-gray-600 mb-4">Mộc Sơn Ngũ Hành Sơn nằm ở phía đông của danh thắng, sát biển. Phía Bắc là ruộng đồng, phía tây là xóm làng. Đỉnh núi đá bị xẻ thành hình răng cưa trông giống như chiếc mồng gà trống.</p>
+                                <p class="text-gray-600 mb-4">Mặc dù được đặt tên là Mộc Sơn nhưng đây là ngọn núi có ít cây cối nhất, đồng thời là ngọn núi duy nhất ở Ngũ Hành Sơn không có chùa chiền hay tâm linh.</p>
+                                <p class="text-gray-600 mb-4">Ngoài việc khám phá Mộc Sơn, khách tour Hội An Ngũ Hành Sơn có thể kết hợp tham quan Kim Sơn Ngũ Hành Sơn hay Hoả Sơn Ngũ Hành Sơn ở gần đó.</p>
+                                <div class="flex flex-wrap gap-3">
+                                    <span class="bg-green-200 text-green-800 text-sm font-semibold px-4 py-1 rounded-full">Tour gợi ý: Tour Làng nghề Non Nước</span>
+                                    <span class="bg-green-200 text-green-800 text-sm font-semibold px-4 py-1 rounded-full">Sản phẩm: Vòng tay đá, tượng tỳ hưu, trang sức</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hỏa Sơn -->
+                        <div class="grid grid-cols-1 md:grid-cols-5 gap-8 items-center bg-pastel-red p-8 rounded-2xl shadow-lg">
+                            <img src="img/hoason.jpg" alt="Hỏa Sơn" class="w-full h-full md:h-full object-cover rounded-xl md:col-span-2">
+                            <div class="md:col-span-3">
+                                <h3 class="font-display text-3xl font-bold text-theme-fire mb-3">🔥 Hỏa Sơn</h3>
+                                <p class="text-gray-600 mb-4">Là ngọn núi nổi tiếng thu hút du khách. Hoả Sơn Ngũ Hành Sơn là nơi có phong cảnh núi non hùng vĩ và những ngôi chùa tâm linh, linh thiêng.</p>
+                                <p class="text-gray-600 mb-4">Núi Hoả Sơn là điểm đến mà du khách không thể bỏ lỡ trong tour Hội An Ngũ Hành Sơn. Đây được biết đến là hòn kép với Dương Hỏa Sơn và Âm Hoả Sơn với vẻ đẹp kỳ vĩ hút hồn người xem.</p>
+                                <p class="text-gray-600 mb-4">Núi Hoả Sơn nằm ở phía Tây núi Ngũ Hành Sơn Đà Nẵng, cách trung tâm thành phố khoảng 11km. Hoả Sơn Ngũ Hành Sơn nằm đối diện với núi Kim Sơn Ngũ Hành Sơn.</p>
+                                <p class="text-gray-600 mb-4">Ngọn núi này nằm ở trong danh thắng Ngũ Hành Sơn, toạ lạc ở 81 đường Huyền Trân Công Chúa, ở phường Hoà Hải, thuộc quận Ngũ Hành Sơn.</p>
+                                <div class="flex flex-wrap gap-3">
+                                    <span class="bg-red-200 text-red-800 text-sm font-semibold px-4 py-1 rounded-full">Tour gợi ý: Tour Chụp ảnh "Sống ảo"</span>
+                                    <span class="bg-red-200 text-red-800 text-sm font-semibold px-4 py-1 rounded-full">Sản phẩm: Tranh đá, quà lưu niệm in ảnh</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kim Sơn -->
+                        <div class="grid grid-cols-1 md:grid-cols-5 gap-8 items-center bg-pastel-yellow p-8 rounded-2xl shadow-lg">
+                            <img src="img/kimson.jpg" alt="Kim Sơn" class="w-full h-full md:h-full object-cover rounded-xl md:col-span-2">
+                            <div class="md:col-span-3">
+                                <h3 class="font-display text-3xl font-bold text-theme-accent mb-3">✨ Kim Sơn</h3>
+                                <p class="text-gray-600 mb-4">Là ngọn núi nổi bật giống như quả chuông khổng lồ úp ngược xuống dòng đất. Đứng ở đây, du khách sẽ được tận hưởng không gian xanh mát và tham quan nhiều điểm đến tâm linh hấp dẫn.</p>
+                                <p class="text-gray-600 mb-4">Núi Kim Sơn là một trong 6 ngọn núi tạo nên danh thắng Ngũ Hành Sơn. Địa chỉ nằm ở 81 Huyền Trân Công Chúa, phường Hoà Hải, Ngũ Hành Sơn.</p>
+                                <p class="text-gray-600 mb-4">Kim Sơn Ngũ Hành Sơn nằm ở phía bắc của 2 ngọn Hoả Sơn Ngũ Hành Sơn và Thổ Sơn Ngũ Hành Sơn. Núi nằm bên cạnh bờ sông Cổ Cò xanh mát.</p>
+                                <p class="text-gray-600 mb-4">Nằm trên tuyến đường du lịch Hội An nên du khách có thể kết hợp tour Hội An để khám phá phố cổ trầm mặc và thưởng thức đặc sản phố Hội hấp dẫn.</p>
+                                <div class="flex flex-wrap gap-3">
+                                    <span class="bg-yellow-200 text-yellow-800 text-sm font-semibold px-4 py-1 rounded-full">Tour gợi ý: Tour Thiền & Yoga</span>
+                                    <span class="bg-yellow-200 text-yellow-800 text-sm font-semibold px-4 py-1 rounded-full">Sản phẩm: Chuỗi hạt, đá phong thủy</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Thổ Sơn -->
+                        <div class="grid grid-cols-1 md:grid-cols-5 gap-8 items-center bg-pastel-orange p-8 rounded-2xl shadow-lg">
+                            <img src="img/thoson.jpg" alt="Thổ Sơn" class="w-full h-full md:h-full object-cover rounded-xl md:col-span-2">
+                            <div class="md:col-span-3">
+                                <h3 class="font-display text-3xl font-bold text-theme-earth mb-3">🌾 Thổ Sơn</h3>
+                                <p class="text-gray-600 mb-4">Còn được gọi là núi Đá Chồng hay núi Đá Ghềnh, có diện tích 37.090m2. Nhìn từ xa Thổ Sơn trông giống như con rồng dài nằm ngủ trên bãi cát. So với 4 ngọn núi còn lại thì Thổ Sơn là ngọn thấp nhất nhưng sở hữu phong cảnh
+                                    hữu tình, thơ mộng.</p>
+                                <p class="text-gray-600 mb-4">Thổ Sơn thuộc quần thể Ngũ Hành Sơn, toạ lạc ở phường Hoà Hải, quận Ngũ Hành Sơn. Địa chỉ chính xác là 81 đường Huyền Trân Công Chúa, Hoà Hải, Ngũ Hành Sơn.</p>
+                                <p class="text-gray-600 mb-4">Núi Thổ Sơn nằm ở phía Tây Bắc Ngũ Hành Sơn, nơi có vách đá dựng đứng và ít cây cối. Núi Thổ Sơn Ngũ Hành Sơn giáp với sông Cổ Cò ở phía Tây.</p>
+                                <div class="flex flex-wrap gap-3">
+                                    <span class="bg-orange-200 text-orange-800 text-sm font-semibold px-4 py-1 rounded-full">Tour gợi ý: Tour Mạo hiểm (Leo vách, khám phá hang)</span>
+                                    <span class="bg-orange-200 text-orange-800 text-sm font-semibold px-4 py-1 rounded-full">Sản phẩm: Đá cảnh, vật phẩm điêu khắc</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Giới thiệu ngắn -->
+            <section id="about-preview" class="py-20 bg-pastel-green">
+                <div class="container mx-auto px-6">
+                    <div class="text-center max-w-3xl mx-auto mb-16">
+                        <h2 class="font-display text-4xl md:text-5xl font-bold text-gray-800 mb-6">Truyền thuyết Ngũ Hành Sơn</h2>
+                        <p class="text-xl text-gray-600 leading-relaxed">Nơi huyền thoại, văn hóa và thiên nhiên giao thoa.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                        <div class="rounded-xl overflow-hidden shadow-2xl">
+                            <img src="img/truyen-thuyet.jpg" alt="Truyền thuyết Vỏ Trứng Rồng" class="w-full h-full object-cover">
+                        </div>
+
+                        <div class="text-gray-700 leading-loose">
+                            <!-- Truyền thuyết Vỏ Trứng Rồng & Sự hình thành Ngũ Hành Sơn -->
+                            <h3 class="font-display text-3xl font-bold text-theme-primary mb-4">Truyền thuyết Vỏ Trứng Rồng & Sự hình thành Ngũ Hành Sơn</h3>
+                            <p class="mb-4">
+                                Ngũ Hành Sơn – Non Nước không chỉ là danh thắng nổi tiếng mà còn gắn liền với truyền thuyết mang đậm bản sắc văn hóa Việt.
+                            </p>
+
+                            <!-- Sự tích hình thành -->
+                            <h3 class="font-display text-3xl font-bold text-theme-primary mb-4">Sự tích hình thành</h3>
+                            <p class="mb-4">
+                                Theo truyền thuyết, xưa kia có một cụ già sống đơn độc ven biển. Một ngày, biển động dữ dội, một con rồng khổng lồ xuất hiện và để lại một quả trứng lớn. Thần Kim Quy hiện lên, giao nhiệm vụ cho cụ già bảo vệ "giọt máu của Long Quân" và trao cho cụ chiếc
+                                móng thần để phòng thân.
+                            </p>
+
+                            <!-- Phép màu nhiệm mầu -->
+                            <h3 class="font-display text-3xl font-bold text-theme-primary mb-4">Phép màu nhiệm mầu</h3>
+                            <p class="mb-4">
+                                Cụ già chăm sóc quả trứng cẩn thận. Khi kẻ xấu tấn công, nhờ móng thần, cụ hóa thành hổ dữ đuổi địch. Trứng ngày càng lớn, chiếm hết không gian túp lều. Một đêm, kẻ xấu phóng hỏa, phép màu xuất hiện biến vỏ trứng thành năm ngọn núi đá cẩm thạch - chính
+                                là Ngũ Hành Sơn ngày nay.
+                            </p>
+
+                            <!-- Sự ra đời kỳ diệu -->
+                            <h3 class="font-display text-3xl font-bold text-theme-primary mb-4">Sự ra đời kỳ diệu</h3>
+                            <p class="mb-4">
+                                Từ trong trứng bước ra một bé gái xinh đẹp - con gái của Long Quân. Cụ già và cô bé sống trong hang đá, được chim thú giúp đỡ. Họ dạy dân làng trồng trọt, dệt vải và chữa bệnh.
+                            </p>
+
+                            <!-- Kết thúc viên mãn -->
+                            <h3 class="font-display text-3xl font-bold text-theme-primary mb-4">Sự ra đời kỳ diệu</h3>
+                            <p class="mb-4">
+                                Khi cô gái trưởng thành, gặp được hoàng tử và kết duyên. Thần Kim Quy đón cụ già xuống biển. Dân làng vì nhớ ơn đã đến sinh sống quanh núi, lập nên làng Non Nước.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="py-20 bg-theme-primary text-white">
+                <div class="container mx-auto px-6 text-center">
+                    <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">Sẵn sàng khám phá?</h2>
+                    <p class="text-xl mb-10 max-w-2xl mx-auto">Bắt đầu hành trình của bạn ngay hôm nay với các dịch vụ tour được thiết kế đặc biệt</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button onclick="loadPage('tours.html')" class="bg-white text-theme-primary font-bold py-3 px-8 rounded-full text-lg shadow-xl hover:bg-gray-100 hover:shadow-2xl transition-all duration-300 transform hover:scale-105">
+                        Xem Dịch vụ & Tour
+                    </button>
+                        <button onclick="loadPage('contact.html')" class="bg-transparent border-2 border-white text-white font-bold py-3 px-8 rounded-full text-lg shadow-xl hover:bg-white hover:text-theme-primary transition-all duration-300 transform hover:scale-105">
+                        Liên hệ ngay
+                    </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-gray-800 text-gray-300 py-12">
+            <div class="container mx-auto px-6 text-center">
+                <p class="font-display text-lg font-semibold mb-2">Dự án "Khám phá & Trải nghiệm Ngũ Hành Sơn"</p>
+                <p>&copy; 2025 - Thực hiện bởi Nova. Phát triển với tình yêu Đà Nẵng.</p>
+            </div>
+        </footer>
+
+        <!-- Modal Thông Báo -->
+        <div id="alert-modal" class="fixed bottom-6 right-6 z-[150] bg-gray-900 text-white px-6 py-4 rounded-lg shadow-2xl hidden transition-all duration-300" style="transform: translateY(20px); opacity: 0;">
+            <p id="alert-message"></p>
+        </div>
+
+        <script src="main.js"></script>
+        <script src="save.js"></script>
+        <script src="https://sf-cdn.coze.com/obj/unpkg-va/flow-platform/chat-app-sdk/1.2.0-beta.6/libs/oversea/index.js"></script>
+        <script>
+            new CozeWebSDK.WebChatClient({
+                config: {
+                    type: 'bot',
+                    bot_id: '7573626748227616821',
+                    isIframe: false,
+                },
+                auth: {
+                    type: 'token',
+                    token: 'pat_Ehq9D3fhPg4nAKgS05CYg5VzcyHYa1BkpEe0lpXyWdFzpFPczJDDfojMhJakNHqZ',
+                    onRefreshToken: async() => 'token'
+                },
+                disable_history: true,
+            });
+        </script>
+        <script>
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement(
+                {
+                pageLanguage: 'vi',
+                autoDisplay: false
+                },
+                'google_translate_element'
+            );
+            }
+
+            function changeLanguage(lang) {
+            if (!lang) return;
+
+            const select = document.querySelector('.goog-te-combo');
+            if (!select) {
+                console.warn("Google Translate not loaded yet");
+                return;
+            }
+
+            select.value = lang;
+            select.dispatchEvent(new Event('change'));
+        }
+    </script>
+
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    </body>
+
+</html>

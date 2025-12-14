@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎁 Tư vấn - mua quà lưu niệm</title>
+    <link rel="icon" type="image/ico" href="IMG/logo-copy.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/style.css">
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <script src="JS/language.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Quicksand', 'sans-serif'],
+                    },
+                    colors: {
+                        'theme-light': '#FEFBF6',
+                        'theme-primary': '#10B981',
+                        'theme-secondary': '#3B82F6',
+                        'theme-accent': '#F59E0B',
+                        'theme-fire': '#EF4444',
+                        'theme-earth': '#D97706',
+                        'pastel-green': '#ECFDF5',
+                        'pastel-blue': '#EFF6FF',
+                        'pastel-yellow': '#FFFBEB',
+                        'pastel-red': '#FEF2F2',
+                        'pastel-orange': '#FFF7ED',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-theme-light font-sans text-gray-800 antialiased">
+
+    <body class="bg-theme-light font-sans text-gray-800 antialiased">
+
+        <header id="main-header" class="fixed top-0 left-0 right-0 z-50 bg-white/50 backdrop-blur-sm">
+            <nav class="container mx-auto px-6 py-3 flex items-center justify-between">
+                <a class="font-display font-bold text-xl text-theme-primary flex items-center" href="main.html">
+                    <img src="IMG/logo.jpg" alt="Logo NOVA" class="h-14 w-auto mr-2"> Ngũ Hành Sơn Discovery Hub
+                </a>
+                <div class="hidden md:flex gap-3 items-center">
+                    <a class="nav-link px-1 py-2" href="index.html">🏠 Trang chủ</a>
+                    <a class="nav-link px-1 py-2" href="home.html">🌐 Thông tin</a>
+                    <a class="nav-link px-1 py-2" href="tours.html">🚌 Dịch vụ & Tour</a>
+                    <a class="nav-link px-1 py-2" href="sell.html">🎁 Tư vấn quà lưu niệm</a>
+                    <a class="nav-link px-1 py-2" href="myself.html">🧩 Khám phá bản thân</a>
+                    <a class="nav-cta px-4 py-2 rounded-full" href="contact.html">📶 Liên hệ</a>
+                    <div class="notranslate">
+                        <select id="lang-select" onchange="changeLanguage(this.value)">
+                        <option value="">🌍 Select Language</option>
+                        <option value="en">English</option>
+                        <option value="vi">Vietnamese</option>
+                        <option value="ja">Japanese</option>
+                        <option value="fr">French</option>
+                        <option value="ko">Korean</option>
+                        <option value="zh-TW">Traditional Chinese</option>
+                        <option value="hi">India</option>
+                    </select>
+                    </div>
+                    <div id="google_translate_element" style="display: none;"></div>
+                </div>
+                <button id="mobile-toggle" class="md:hidden px-2 py-1" aria-label="Mở menu">☰</button>
+            </nav>
+            <div id="mobile-menu" class="hidden md:hidden bg-white/90 border-t">
+                <div class="flex flex-col p-4">
+                    <a class="py-2" href="main.html">🏠 Trang chủ</a>
+                    <a class="py-2" href="home.html">🌐 Thông tin</a>
+                    <a class="py-2" href="tours.html">🚌 Dịch vụ & Tour</a>
+                    <a class="py-2" href="sell.html">🎁 Tư vấn quà lưu niệm</a>
+                    <a class="py-2" href="myself.html">🧩 Khám phá bản thân</a>
+                    <a class="py-2 font-semibold" href="contact.html">📶 Liên hệ</a>
+                    <div class="notranslate">
+                        <select id="lang-select" onchange="changeLanguage(this.value)">
+                        <option value="">🌍 Select Language</option>
+                        <option value="en">English</option>
+                        <option value="vi">Vietnamese</option>
+                        <option value="ja">Japanese</option>
+                        <option value="fr">French</option>
+                        <option value="ko">Korean</option>
+                        <option value="zh-TW">Traditional Chinese</option>
+                        <option value="zh"> Chinese</option>
+                        <option value="hi">India</option>
+                        </select>
+                    </div>
+                    <div id="google_translate_element" style="display: none;"></div>
+                </div>
+                <button id="mobile-toggle" class="md:hidden px-2 py-1" aria-label="Mở menu">☰</button>
+            </div>
+        </header>
+        <main>
+            <section id="suggest" class="page pt-28 pb-20">
+                <section id="suggest" class="pt-28 pb-20 bg-theme-light">
+    <div class="container mx-auto px-6 max-w-4xl">
+        <h2 class="font-display text-4xl font-bold text-center text-theme-primary mb-12">🎁 TƯ VẤN PHONG THỦY & MUA SẮM ĐÁ MỸ NGHỆ</h2>
+        
+        <form id="consultForm" class="bg-white p-6 md:p-10 rounded-2xl shadow-xl space-y-8 border border-gray-100">
+
+            <div class="question-group border-l-4 border-theme-secondary pl-4 py-2 bg-pastel-blue">
+                <h3 class="font-semibold text-xl text-gray-800 mb-4">1. Vui lòng nhập Năm Sinh Dương Lịch của bạn (Ví dụ: 1995)</h3>
+                <div class="options">
+                    <input type="number" name="namSinh" placeholder="Nhập năm sinh (1940-2030)" min="1940" max="2030" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-theme-secondary focus:border-theme-secondary">
+                    <p class="text-sm text-gray-500 mt-2">Hệ thống sẽ tự động tra cứu Niên Mệnh (Mệnh theo năm sinh) Nạp Âm chuẩn từ năm 1940 đến 2030.</p>
+                </div>
+            </div>
+
+            <div class="question-group border-l-4 border-theme-accent pl-4 py-2 bg-pastel-yellow">
+                <h3 class="font-semibold text-xl text-gray-800 mb-4">2. Bạn đang tìm sản phẩm với mục đích gì? (Chọn nhiều đáp án)</h3>
+                <div class="options grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <label class="block p-3 rounded-lg bg-white shadow hover:bg-yellow-50 transition-colors"><input type="checkbox" name="mucDich" value="BinhAn" class="mr-2 accent-theme-accent"> Bình an – Hộ thân</label>
+                    <label class="block p-3 rounded-lg bg-white shadow hover:bg-yellow-50 transition-colors"><input type="checkbox" name="mucDich" value="TaiLoc" class="mr-2 accent-theme-accent"> Thu hút tài lộc – May mắn</label>
+                    <label class="block p-3 rounded-lg bg-white shadow hover:bg-yellow-50 transition-colors"><input type="checkbox" name="mucDich" value="CanBang" class="mr-2 accent-theme-accent"> Cân bằng năng lượng – Thiền/Trị liệu</label>
+                    <label class="block p-3 rounded-lg bg-white shadow hover:bg-yellow-50 transition-colors"><input type="checkbox" name="mucDich" value="SucKhoe" class="mr-2 accent-theme-accent"> Sức khỏe – Giảm căng thẳng</label>
+                    <label class="block p-3 rounded-lg bg-white shadow hover:bg-yellow-50 transition-colors"><input type="checkbox" name="mucDich" value="TrangTri" class="mr-2 accent-theme-accent"> Trưng bày – Trang trí không gian</label>
+                    <label class="block p-3 rounded-lg bg-white shadow hover:bg-yellow-50 transition-colors"><input type="checkbox" name="mucDich" value="TangQua" class="mr-2 accent-theme-accent"> Tặng quà</label>
+                </div>
+            </div>
+
+            <div class="question-group border-l-4 border-theme-fire pl-4 py-2 bg-pastel-red">
+                <h3 class="font-semibold text-xl text-gray-800 mb-4">3. Bạn muốn mua loại sản phẩm nào? (Chọn nhiều đáp án)</h3>
+                <div class="options grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <label class="block p-3 rounded-lg bg-white shadow hover:bg-red-50 transition-colors"><input type="checkbox" name="loaiSP" value="VongTay" class="mr-2 accent-theme-fire"> Vòng tay phong thủy</label>
+                    <label class="block p-3 rounded-lg bg-white shadow hover:bg-red-50 transition-colors"><input type="checkbox" name="loaiSP" value="TuongNho" class="mr-2 accent-theme-fire"> Tượng nhỏ</label>
+                    <label class="block p-3 rounded-lg bg-white shadow hover:bg-red-50 transition-colors"><input type="checkbox" name="loaiSP" value="DaTho" class="mr-2 accent-theme-fire"> Đá năng lượng dạng thô</label>
+                    <label class="block p-3 rounded-lg bg-white shadow hover:bg-red-50 transition-colors"><input type="checkbox" name="loaiSP" value="QuaCau" class="mr-2 accent-theme-fire"> Quả cầu phong thủy</label>
+                    <label class="block p-3 rounded-lg bg-white shadow hover:bg-red-50 transition-colors"><input type="checkbox" name="loaiSP" value="TrangSuc" class="mr-2 accent-theme-fire"> Trang sức</label>
+                    <label class="block p-3 rounded-lg bg-white shadow hover:bg-red-50 transition-colors"><input type="checkbox" name="loaiSP" value="ChuaRo" class="mr-2 accent-theme-fire"> Chưa rõ</label>
+                </div>
+            </div>
+
+            <div class="question-group border-l-4 border-theme-earth pl-4 py-2 bg-pastel-orange">
+                <h3 class="font-semibold text-xl text-gray-800 mb-4">4. Bạn thích mức giá nào? (Chọn nhiều đáp án)</h3>
+                <div class="options grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <label class="block p-3 rounded-lg bg-white shadow hover:bg-orange-50 transition-colors"><input type="checkbox" name="gia" value="Duoi300" class="mr-2 accent-theme-earth"> Dưới 300.000 VND</label>
+                    <label class="block p-3 rounded-lg bg-white shadow hover:bg-orange-50 transition-colors"><input type="checkbox" name="gia" value="300-700" class="mr-2 accent-theme-earth"> 300.000 – 700.000 VND</label>
+                    <label class="block p-3 rounded-lg bg-white shadow hover:bg-orange-50 transition-colors"><input type="checkbox" name="gia" value="700-1500" class="mr-2 accent-theme-earth"> 700.000 – 1.500.000 VND</label>
+                    <label class="block p-3 rounded-lg bg-white shadow hover:bg-orange-50 transition-colors"><input type="checkbox" name="gia" value="1500-3000" class="mr-2 accent-theme-earth"> 1.500.000 – 3.000.000 VND</label>
+                    <label class="block p-3 rounded-lg bg-white shadow hover:bg-orange-50 transition-colors"><input type="checkbox" name="gia" value="Tren3000" class="mr-2 accent-theme-earth"> Trên 3.000.000 VND</label>
+                    <label class="block p-3 rounded-lg bg-white shadow hover:bg-orange-50 transition-colors"><input type="checkbox" name="gia" value="KhongQT" class="mr-2 accent-theme-earth"> Mức giá không quan trọng, chỉ cần phù hợp phong thủy</label>
+                </div>
+            </div>
+            
+            <div class="question-group border-l-4 border-gray-400 pl-4 py-2 bg-gray-50">
+                <h3 class="font-semibold text-xl text-gray-800 mb-4">5. Bạn muốn ưu tiên điều gì khi chọn sản phẩm? (Chọn nhiều đáp án)</h3>
+                <div class="options grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <label class="block p-3 rounded-lg bg-white shadow hover:bg-gray-100 transition-colors"><input type="checkbox" name="uuTien" value="PhongThuy" class="mr-2 accent-gray-600"> Đúng phong thủy nhất</label>
+                    <label class="block p-3 rounded-lg bg-white shadow hover:bg-gray-100 transition-colors"><input type="checkbox" name="uuTien" value="ThietKe" class="mr-2 accent-gray-600"> Thiết kế đẹp – hiện đại</label>
+                    <label class="block p-3 rounded-lg bg-white shadow hover:bg-gray-100 transition-colors"><input type="checkbox" name="uuTien" value="ChatLieu" class="mr-2 accent-gray-600"> Chất liệu đá tự nhiên, chứng nhận rõ ràng</label>
+                    <label class="block p-3 rounded-lg bg-white shadow hover:bg-gray-100 transition-colors"><input type="checkbox" name="uuTien" value="ThuCong" class="mr-2 accent-gray-600"> Được khắc chế tác thủ công tại địa phương</label>
+                    <label class="block p-3 rounded-lg bg-white shadow hover:bg-gray-100 transition-colors"><input type="checkbox" name="uuTien" value="ChuyenGia" class="mr-2 accent-gray-600"> Có gợi ý từ chuyên gia</label>
+                </div>
+            </div>
+
+            <div class="question-group border-l-4 border-indigo-500 pl-4 py-2 bg-indigo-50">
+                <h3 class="font-semibold text-xl text-gray-800 mb-4">6. Bạn muốn trải nghiệm mua sắm kiểu nào? (Chọn 1-2)</h3>
+                <div class="options grid grid-cols-2 sm:grid-cols-2 gap-3">
+                    <label class="block p-3 rounded-lg bg-white shadow hover:bg-indigo-100 transition-colors"><input type="checkbox" name="muaSam" value="TrucTiep" class="mr-2 accent-indigo-600"> Xem sản phẩm trực tiếp tại cửa hàng</label>
+                    <label class="block p-3 rounded-lg bg-white shadow hover:bg-indigo-100 transition-colors"><input type="checkbox" name="muaSam" value="HinhAnh" class="mr-2 accent-indigo-600"> Xem qua hình ảnh + gợi ý đường đi</label>
+                    <label class="block p-3 rounded-lg bg-white shadow hover:bg-indigo-100 transition-colors"><input type="checkbox" name="muaSam" value="OnlineKS" class="mr-2 accent-indigo-600"> Đặt online – Giao về khách sạn</label>
+                    <label class="block p-3 rounded-lg bg-white shadow hover:bg-indigo-100 transition-colors"><input type="checkbox" name="muaSam" value="TuPhucVu" class="mr-2 accent-indigo-600"> Đặt tại quầy tự phục vụ trong khu du lịch</label>
+                </div>
+            </div>
+
+            <button type="submit" class="w-full bg-theme-secondary text-white font-bold py-4 rounded-xl text-lg shadow-lg hover:bg-blue-600 transition-all duration-300 transform hover:scale-[1.01]">
+                ✨ Gửi & nhận gợi ý tư vấn đá phong thủy
+            </button>
+        </form>
+
+        <div id="consultResult" class="mt-12 p-6 md:p-8 bg-white rounded-2xl shadow-xl hidden">
+            <h3 class="font-display text-2xl font-bold text-gray-800 mb-4 border-b pb-2">🔮 Gợi ý tư vấn dành cho bạn</h3>
+            <div id="resultContent" class="text-gray-700 space-y-3"></div>
+        </div>
+    </div>
+</section>
+
+            <section id="shop" class="page py-20 bg-white">
+    <div class="container mx-auto px-6 max-w-7xl"> 
+        <h2 class="font-display text-4xl font-bold text-center text-gray-800 mb-4">💎 CÁC CỬA HÀNG ĐÁ MỸ NGHỆ TIÊU BIỂU HIỆN ĐANG LIÊN KẾT VỚI CHÚNG TÔI</h2>
+        <p class="text-center text-xl text-gray-600 mb-12">Khám phá các địa chỉ uy tín với sản phẩm đá tự nhiên ở Ngũ Hành Sơn</p>
+        
+        <div class="flex flex-col sm:grid sm:grid-cols-2 sm:gap-8 lg:flex lg:flex-row lg:justify-center lg:gap-8">
+
+            <div class="shop-card bg-white rounded-xl shadow-lg overflow-hidden transition-transform duration-300 hover:shadow-2xl hover:scale-[1.02]">
+                <img src="IMG/da-tai-thao.png" alt="Cửa hàng Tài Thảo" class="w-full h-48 object-cover">
+                <div class="p-5">
+                    <span class="text-sm font-semibold text-gray-600 bg-gray-200 px-3 py-1 rounded-full">Điêu khắc</span>
+                    <p class="text-gray-500 text-sm">Nổi tiếng với các tượng đá lớn, tinh xảo, chất liệu đá tự nhiên.</p>
+                    <div class="flex items-center justify-between mt-3">
+                        <span class="font-bold text-xl text-gray-600">Địa chỉ: Lô 13, đường Trương Gia Mô, phường Ngũ Hành Sơn, TP Đà Nẵng.</span>
+                        <a href="#" class="bg-gray-600 text-white text-sm px-4 py-2 rounded-full hover:bg-gray-700 transition-colors">Xem bản đồ</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="shop-card bg-white rounded-xl shadow-lg overflow-hidden transition-transform duration-300 hover:shadow-2xl hover:scale-[1.02]">
+                <img src="IMG/logo-thai-thanh.jpg" alt="Cửa hàng đá Thái Thành" class="w-full h-48 object-cover">
+                <div class="p-5">
+                    <span class="text-sm font-semibold text-theme-secondary bg-pastel-blue px-3 py-1 rounded-full">Điêu khắc, trang sức & Đồ phong thủy</span>
+                    <p class="text-gray-500 text-sm">Đa dạng các mặt hàng vòng tay, mặt dây chuyền và vật phẩm phong thủy nhỏ.</p>
+                    <div class="flex items-center justify-between mt-3">
+                        <span class="font-bold text-xl text-theme-secondary">Cơ sở 1: 710 Lê Văn Hiến, phường Ngũ Hành Sơn, TP Đà Nẵng</span>
+                        <span class="font-bold text-xl text-theme-secondary">Cơ sở 2: 6 Sư Vạn Hạnh, phường Ngũ Hành Sơn, TP Đà Nẵng</span>
+                        <a href="#" class="bg-theme-secondary text-white text-sm px-4 py-2 rounded-full hover:bg-blue-600 transition-colors">Xem bản đồ</a>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+        <div class="text-center mt-16">
+             <a href="#" class="inline-block bg-theme-accent text-white font-bold py-3 px-10 rounded-full text-lg shadow-lg hover:bg-yellow-600 transition-all duration-300 transform hover:scale-105">
+                 XEM THÊM ĐỊA CHỈ CÁC CỬA HÀNG KHÁC
+             </a>
+        </div>
+    </div>
+</section>
+        <div class="text-center mt-16">
+             <a href="#" class="inline-block bg-theme-accent text-white font-bold py-3 px-10 rounded-full text-lg shadow-lg hover:bg-yellow-600 transition-all duration-300 transform hover:scale-105">
+                XEM TẤT CẢ SẢN PHẨM ĐÁ MỸ NGHỆ
+            </a>
+        </div>
+    </div>
+</section>
+<section id="featuredProducts" class="page py-20 bg-gray-50">
+    <div class="container mx-auto px-6 max-w-7xl">
+        <h2 class="font-display text-4xl font-bold text-center text-theme-fire mb-4">🛒 SẢN PHẨM ĐÁ TIÊU BIỂU</h2>
+        <p class="text-center text-xl text-gray-600 mb-12">Các vật phẩm đá mỹ nghệ và phong thủy được chế tác từ các cơ sở điêu khắc đá trong khu vực Ngũ Hành Sơn</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 justify-center">
+
+            <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden transition-transform duration-300 hover:shadow-2xl hover:scale-[1.02] mx-auto w-full max-w-sm">
+                <img src="https://via.placeholder.com/600x400/EF4444/ffffff?text=Vòng+Thạch+Anh+Tím" alt="Vòng tay Thạch Anh Tím" class="w-full h-48 object-cover">
+                <div class="p-5">
+                    <span class="text-sm font-semibold text-theme-fire bg-pastel-red px-3 py-1 rounded-full">🔥 Hành hỏa</span>
+                    <h3 class="font-display text-xl font-bold text-gray-800 mt-2 mb-1">Vòng tay thạch anh tím</h3>
+                    <p class="text-gray-500 text-sm h-12">Đại diện cho trí tuệ, sức khỏe và sự thanh tịnh. Hợp mệnh Hỏa và Thổ.</p>
+                    <div class="flex items-center justify-between mt-3">
+                        <span class="font-bold text-xl text-theme-fire">950.000 VND</span>
+                        <a href="#" class="bg-theme-fire text-white text-sm px-4 py-2 rounded-full hover:bg-red-600 transition-colors">Mua ngay</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden transition-transform duration-300 hover:shadow-2xl hover:scale-[1.02] mx-auto w-full max-w-sm">
+                <img src="https://via.placeholder.com/600x400/D97706/ffffff?text=Tượng+Tỳ+Hưu+Cẩm+Thạch" alt="Tượng Tỳ Hưu Đá Cẩm Thạch" class="w-full h-48 object-cover">
+                <div class="p-5">
+                    <span class="text-sm font-semibold text-theme-earth bg-pastel-orange px-3 py-1 rounded-full">⛰️ Hành thổ</span>
+                    <h3 class="font-display text-xl font-bold text-gray-800 mt-2 mb-1">Tượng tì hưu đá cẩm thạch</h3>
+                    <p class="text-gray-500 text-sm h-12">Biểu tượng của chiêu tài, giữ lộc và sự vững chắc. Hợp mệnh Thổ và Kim.</p>
+                    <div class="flex items-center justify-between mt-3">
+                        <span class="font-bold text-xl text-theme-earth">3.500.000 VND</span>
+                        <a href="#" class="bg-theme-earth text-white text-sm px-4 py-2 rounded-full hover:bg-amber-700 transition-colors">Mua ngay</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden transition-transform duration-300 hover:shadow-2xl hover:scale-[1.02] mx-auto w-full max-w-sm">
+                <img src="https://via.placeholder.com/600x400/10B981/ffffff?text=Quả+Cầu+Đá+Mã+Não+Xanh" alt="Quả Cầu Đá Mã Não Xanh" class="w-full h-48 object-cover">
+                <div class="p-5">
+                    <span class="text-sm font-semibold text-theme-primary bg-pastel-green px-3 py-1 rounded-full">🌳 Hành mộc</span>
+                    <h3 class="font-display text-xl font-bold text-gray-800 mt-2 mb-1">Quả Cầu Đá Mã Não Xanh</h3>
+                    <p class="text-gray-500 text-sm h-12">Mang lại sự sinh trưởng, thịnh vượng và hòa hợp. Hợp mệnh Mộc và Hỏa.</p>
+                    <div class="flex items-center justify-between mt-3">
+                        <span class="font-bold text-xl text-theme-primary">1.800.000 VND</span>
+                        <a href="#" class="bg-theme-primary text-white text-sm px-4 py-2 rounded-full hover:bg-emerald-600 transition-colors">Mua ngay</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="product-card bg-white rounded-xl shadow-lg overflow-hidden transition-transform duration-300 hover:shadow-2xl hover:scale-[1.02] mx-auto w-full max-w-sm">
+                <img src="https://via.placeholder.com/600x400/a0a0a0/ffffff?text=Dây+Chuyền+Thạch+Anh+Trắng" alt="Dây Chuyền Thạch Anh Trắng" class="w-full h-48 object-cover">
+                <div class="p-5">
+                    <span class="text-sm font-semibold text-gray-600 bg-gray-200 px-3 py-1 rounded-full">✨ Hành kim</span>
+                    <h3 class="font-display text-xl font-bold text-gray-800 mt-2 mb-1">Dây Chuyền Thạch Anh Trắng</h3>
+                    <p class="text-gray-500 text-sm h-12">Thanh lọc năng lượng, tăng cường tập trung. Hợp mệnh Kim và Thủy.</p>
+                    <div class="flex items-center justify-between mt-3">
+                        <span class="font-bold text-xl text-gray-600">680.000 VND</span>
+                        <a href="#" class="bg-gray-600 text-white text-sm px-4 py-2 rounded-full hover:bg-gray-700 transition-colors">Mua ngay</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+        <div class="text-center mt-16">
+            <a href="#" class="inline-block bg-theme-accent text-white font-bold py-3 px-10 rounded-full text-lg shadow-lg hover:bg-yellow-600 transition-all duration-300 transform hover:scale-105">
+                Xem tất cả sản phẩm & đá thô
+            </a>
+        </div>
+    </div>
+</section>
+<script src="JS/suggest.js"></script> 
+</body>
+</html>
